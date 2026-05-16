@@ -12,8 +12,13 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ limit: '100mb', extended: true }));
-app.use(express.static('public'));
-app.use('/episodes', express.static('episodes'));
+app.use(express.static(path.join(__dirname, 'public')));
+app.use('/episodes', express.static(path.join(__dirname, 'episodes')));
+
+// Serve index.html for root route
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 // Setup upload directory
 const uploadsDir = path.join(__dirname, 'episodes');
