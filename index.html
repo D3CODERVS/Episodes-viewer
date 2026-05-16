@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode Viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📺 Episode Viewer</h1>
+        
+        <div class="upload-section">
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-icon">📁</div>
+                <h2>Drop Episodes Here</h2>
+                <p>Drag and drop episode files or click to browse</p>
+                <input type="file" id="fileInput" multiple hidden>
+            </div>
+            <div class="input-section">
+                <input type="text" id="episodeName" placeholder="Enter episode name (e.g., Season 1 Episode 1)" class="episode-input">
+                <button id="addBtn" class="add-btn">Add Episode</button>
+            </div>
+        </div>
+
+        <div class="episodes-section">
+            <div class="section-header">
+                <h2>Episodes ({count})</h2>
+                <button id="clearBtn" class="clear-btn">Clear All</button>
+            </div>
+            <div id="episodesList" class="episodes-list">
+                <p class="empty-message">No episodes yet. Add one to get started!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

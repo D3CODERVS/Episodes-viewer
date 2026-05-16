@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode Viewer - Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="navbar-brand">
+                    <span class="logo">📺</span>
+                    <span class="brand-name">Episode Viewer</span>
+                </div>
+                <div class="navbar-info">
+                    <span id="userInfo"></span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <!-- Admin Upload Panel -->
+            <div id="adminPanel" class="admin-panel" style="display: none;">
+                <div class="panel-header">
+                    <h2>📤 Upload Episodes</h2>
+                    <p>Add new episodes to share with all users across all devices</p>
+                </div>
+
+                <div class="upload-section">
+                    <div class="drop-zone" id="dropZone">
+                        <div class="drop-icon">📁</div>
+                        <h3>Drop Episode File Here</h3>
+                        <p>or click to browse</p>
+                        <input type="file" id="fileInput" hidden>
+                    </div>
+
+                    <div class="upload-info">
+                        <input 
+                            type="text" 
+                            id="episodeName" 
+                            placeholder="Enter episode name (e.g., Season 1 Episode 1)" 
+                            class="episode-input"
+                        >
+                        <button id="uploadBtn" class="upload-btn">Upload Episode</button>
+                    </div>
+
+                    <div id="uploadStatus" class="upload-status" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Episodes Section -->
+            <div class="episodes-section">
+                <div class="section-header">
+                    <h2>📺 Available Episodes</h2>
+                    <div class="controls">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Search episodes..." 
+                            class="search-input"
+                        >
+                        <span id="episodeCount" class="episode-count">0 episodes</span>
+                    </div>
+                </div>
+
+                <div id="episodesList" class="episodes-list">
+                    <p class="loading">Loading episodes...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
